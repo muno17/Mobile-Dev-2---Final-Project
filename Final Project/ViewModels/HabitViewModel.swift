@@ -29,7 +29,7 @@ final class HabitViewModel {
         save()
     }
 
-    /// Marks the habit done for a day, or undoes it if already done.
+    // marks the habit done for a day, or undoes it if already done
     func toggle(_ habit: Habit, on date: Date = .now) {
         if let existing = habit.completions.first(where: {
             Calendar.current.isDate($0.date, inSameDayAs: date)

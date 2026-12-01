@@ -11,7 +11,7 @@ struct StatsView: View {
         var id: Date { date }
     }
 
-    /// Habits completed per day for the last 7 days.
+    // habits completed per day for the last 7 days
     private var weekData: [DayCount] {
         let today = Calendar.current.startOfDay(for: .now)
         return (0..<7).reversed().compactMap { offset in
