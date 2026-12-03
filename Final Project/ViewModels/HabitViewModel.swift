@@ -29,7 +29,7 @@ final class HabitViewModel {
         save()
     }
 
-    // marks the habit done for a day, or undoes it if already done
+    // marks the habit done for a day, or undoes it if already done.
     func toggle(_ habit: Habit, on date: Date = .now) {
         if let existing = habit.completions.first(where: {
             Calendar.current.isDate($0.date, inSameDayAs: date)
@@ -37,6 +37,23 @@ final class HabitViewModel {
             context.delete(existing)
         } else {
             context.insert(HabitCompletion(date: date, habit: habit))
+        }
+        save()
+    }
+
+    // creates, updates, or if the text is empty removes the note for a day
+    func setNote(_ text: String, for habit: Habit, on date: Date) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let existing = habit.notes.first {
+            Calendar.current.isDate($0.date, inSameDayAs: date)
+        }
+
+        if trimmed.isEmpty {
+            if let existing { context.delete(existing) }
+        } else if let existing {
+            existing.text = trimmed
+        } else {
+            context.insert(HabitNote(date: date, text: trimmed, habit: habit))
         }
         save()
     }

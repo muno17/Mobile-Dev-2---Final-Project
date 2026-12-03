@@ -7,7 +7,7 @@ struct HabitDetailView: View {
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 7)
 
-    // last 28 days, oldest first.
+    // last 28 days, oldest first
     private var days: [Date] {
         let today = Calendar.current.startOfDay(for: .now)
         return (0..<28).reversed().compactMap {
@@ -43,6 +43,24 @@ struct HabitDetailView: View {
                                 .onTapGesture { viewModel.toggle(habit, on: day) }
                         }
                     }
+                }
+
+                if !habit.notes.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Notes").font(.headline)
+                        ForEach(habit.notes.sorted { $0.date > $1.date }) { note in
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(note.date.formatted(date: .abbreviated, time: .omitted))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                Text(note.text)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(10)
+                            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10))
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
             .padding()

@@ -11,6 +11,9 @@ final class Habit {
     @Relationship(deleteRule: .cascade, inverse: \HabitCompletion.habit)
     var completions: [HabitCompletion] = []
 
+    @Relationship(deleteRule: .cascade, inverse: \HabitNote.habit)
+    var notes: [HabitNote] = []
+
     init(name: String, iconName: String, category: HabitCategory) {
         self.name = name
         self.iconName = iconName
@@ -25,6 +28,10 @@ final class Habit {
 
     func isCompleted(on date: Date) -> Bool {
         completions.contains { Calendar.current.isDate($0.date, inSameDayAs: date) }
+    }
+
+    func note(on date: Date) -> String {
+        notes.first { Calendar.current.isDate($0.date, inSameDayAs: date) }?.text ?? ""
     }
 
     var currentStreak: Int {

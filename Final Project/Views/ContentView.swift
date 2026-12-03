@@ -7,6 +7,8 @@ struct ContentView: View {
         TabView {
             TodayView()
                 .tabItem { Label("Today", systemImage: "checkmark.circle") }
+            CalendarView()
+                .tabItem { Label("Calendar", systemImage: "calendar") }
             HabitsListView()
                 .tabItem { Label("Habits", systemImage: "list.bullet") }
             StatsView()

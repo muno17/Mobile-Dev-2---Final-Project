@@ -8,7 +8,7 @@ struct HabitTrackerApp: App {
 
     init() {
         do {
-            let container = try ModelContainer(for: Habit.self, HabitCompletion.self)
+            let container = try ModelContainer(for: Habit.self, HabitCompletion.self, HabitNote.self)
             self.container = container
             _viewModel = State(initialValue: HabitViewModel(context: container.mainContext))
         } catch {
