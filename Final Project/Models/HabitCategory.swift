@@ -24,8 +24,19 @@ enum HabitCategory: String, CaseIterable, Identifiable {
 
 enum HabitIcons {
     static let all = [
-        "drop.fill", "figure.run", "book.fill", "bed.double.fill",
-        "leaf.fill", "brain.head.profile", "pencil", "fork.knife",
-        "dumbbell.fill", "sun.max.fill", "moon.fill", "heart.fill"
+        // health & food
+        "drop.fill", "fork.knife", "carrot.fill", "pills.fill", "bed.double.fill", "lungs.fill",
+        // exercise
+        "figure.run", "figure.walk", "bicycle", "figure.pool.swim", "figure.hiking", "dumbbell.fill",
+        "figure.yoga", "figure.mind.and.body", "sportscourt.fill", "soccerball", "basketball.fill", "flame.fill",
+        // learning & work
+        "book.fill", "graduationcap.fill", "pencil", "laptopcomputer", "brain.head.profile", "timer",
+        // creative & fun
+        "music.note", "guitars.fill", "paintbrush.fill", "camera.fill", "gamecontroller.fill", "sparkles",
+        // home & social
+        "house.fill", "dollarsign.circle.fill", "pawprint.fill", "person.2.fill", "phone.fill", "cup.and.saucer.fill",
+        // daily routine
+        "leaf.fill", "sun.max.fill", "moon.fill", "heart.fill", "shower.fill", "hands.sparkles.fill"
     ]
 }
+
