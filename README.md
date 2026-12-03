@@ -22,7 +22,7 @@ Habit Tracker is a simple iOS app for building daily habits. You create the habi
 
 ## Setup and How to Run
 1. Clone this repository.
-2. Open `HabitTracker.xcodeproj` in Xcode 15 or later.
+2. Open `HabitTracker.xcodeproj` in Xcode.
 3. Choose an iPhone simulator running iOS 17 or later.
 4. Press **Run** (Cmd+R).
 
