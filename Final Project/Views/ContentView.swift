@@ -13,8 +13,6 @@ struct ContentView: View {
                 .tabItem { Label("Habits", systemImage: "list.bullet") }
             StatsView()
                 .tabItem { Label("Stats", systemImage: "chart.bar") }
-            SettingsView()
-                .tabItem { Label("Settings", systemImage: "gearshape") }
         }
         .alert("Something went wrong",
                isPresented: Binding(
@@ -26,3 +24,4 @@ struct ContentView: View {
         }
     }
 }
+
