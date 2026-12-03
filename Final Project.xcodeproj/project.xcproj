@@ -19,7 +19,6 @@
         { "path": "<PRODUCTS>/Final Project.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
       ],
     },
-    { "path": "README 2.md", "target-membership": [ "Final Project/resources" ] },
   ],
   "targets": [
     {
