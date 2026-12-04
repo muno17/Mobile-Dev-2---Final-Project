@@ -26,7 +26,7 @@ Habit Tracker is a simple iOS app for building daily habits. You create the habi
 3. Choose an iPhone simulator running iOS 17 or later.
 4. Press **Run** (Cmd+R).
 
-No extra packages, accounts, or API keys are needed. To run the unit tests, press Cmd+U.
+No extra packages, accounts, or API keys are needed.
 
 ## Project Structure
 - `Models/` – SwiftData models (habits, completions, notes)
